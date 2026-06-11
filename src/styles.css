@@ -1,0 +1,108 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-chili: var(--chili);
+  --color-avocado: var(--avocado);
+  --color-gold: var(--gold);
+  --color-amber: var(--amber);
+  --color-charcoal: var(--charcoal);
+  --color-cream: var(--cream);
+
+  --font-display: "Playfair Display", serif;
+  --font-body: "Inter", sans-serif;
+  --font-accent: "Libre Baskerville", serif;
+}
+
+:root {
+  --radius: 0.625rem;
+
+  --chili: oklch(0.55 0.19 30);          /* #C0392B */
+  --avocado: oklch(0.66 0.16 145);       /* #27AE60 */
+  --gold: oklch(0.76 0.16 75);           /* #F39C12 */
+  --amber: oklch(0.68 0.17 50);          /* #E67E22 */
+  --charcoal: oklch(0.18 0.005 0);       /* #1A1A1A */
+  --cream: oklch(0.97 0.012 80);         /* #FAF6F0 */
+
+  --background: var(--charcoal);
+  --foreground: var(--cream);
+  --card: oklch(0.22 0.005 0);
+  --card-foreground: var(--cream);
+  --popover: oklch(0.22 0.005 0);
+  --popover-foreground: var(--cream);
+  --primary: var(--chili);
+  --primary-foreground: oklch(0.98 0 0);
+  --secondary: oklch(0.28 0.005 0);
+  --secondary-foreground: var(--cream);
+  --muted: oklch(0.28 0.005 0);
+  --muted-foreground: oklch(0.72 0.01 80);
+  --accent: var(--gold);
+  --accent-foreground: var(--charcoal);
+  --destructive: oklch(0.6 0.22 25);
+  --destructive-foreground: oklch(0.98 0 0);
+  --border: oklch(0.3 0.005 0);
+  --input: oklch(0.3 0.005 0);
+  --ring: var(--gold);
+}
+
+.dark {
+  --background: var(--charcoal);
+  --foreground: var(--cream);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html, body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-body);
+  }
+  h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.01em; }
+}
+
+/* Talavera-inspired subtle tile pattern */
+@utility tile-pattern {
+  background-image:
+    radial-gradient(circle at 25% 25%, color-mix(in oklch, var(--chili) 18%, transparent) 0 2px, transparent 3px),
+    radial-gradient(circle at 75% 75%, color-mix(in oklch, var(--avocado) 18%, transparent) 0 2px, transparent 3px),
+    radial-gradient(circle at 75% 25%, color-mix(in oklch, var(--gold) 18%, transparent) 0 2px, transparent 3px),
+    radial-gradient(circle at 25% 75%, color-mix(in oklch, var(--gold) 12%, transparent) 0 2px, transparent 3px);
+  background-size: 40px 40px;
+}
+
+@utility brand-gradient {
+  background-image: linear-gradient(135deg, var(--chili) 0%, var(--amber) 50%, var(--charcoal) 100%);
+}
+
+@utility hero-overlay {
+  background-image: linear-gradient(180deg, color-mix(in oklch, var(--charcoal) 70%, transparent) 0%, var(--charcoal) 100%);
+}
+
+@utility text-balance { text-wrap: balance; }
